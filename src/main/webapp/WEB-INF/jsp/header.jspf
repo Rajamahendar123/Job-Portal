@@ -1,0 +1,42 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><c:out value="${pageTitle}"/> | Job Portal</title>
+  <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="${ctx}/">Job Portal</a>
+  <nav>
+    <c:choose>
+      <c:when test="${not empty sessionScope.user}">
+        <c:if test="${sessionScope.user.seeker}">
+          <a href="${ctx}/jobs">Browse jobs</a>
+          <a href="${ctx}/seeker/applications">My applications</a>
+        </c:if>
+        <c:if test="${sessionScope.user.recruiter}">
+          <a href="${ctx}/recruiter/jobs">My jobs</a>
+          <a href="${ctx}/recruiter/post-job">Post a job</a>
+          <a href="${ctx}/jobs">All jobs</a>
+        </c:if>
+        <span class="who"><c:out value="${sessionScope.user.name}"/></span>
+        <form class="inline" method="post" action="${ctx}/logout">
+          <input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+          <button type="submit" class="linkbtn">Log out</button>
+        </form>
+      </c:when>
+      <c:otherwise>
+        <a href="${ctx}/login">Log in</a>
+        <a href="${ctx}/register">Register</a>
+      </c:otherwise>
+    </c:choose>
+  </nav>
+</header>
+<main>
+<c:if test="${not empty sessionScope.flash}">
+  <div class="flash"><c:out value="${sessionScope.flash}"/></div>
+  <c:remove var="flash" scope="session"/>
+</c:if>
