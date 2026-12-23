@@ -49,18 +49,8 @@ A web version of the job portal. Job seekers register, search jobs and apply. Re
 
 A request flows like this: browser > filters > servlet > DAO > MySQL, then back through the servlet to a JSP that renders the HTML.
 
-## 6. Things worth knowing for interviews
 
-- **SQL injection:** every query uses `PreparedStatement` with `?` parameters.
-- **Passwords** are hashed with salted PBKDF2, never stored as plain text.
-- **XSS:** every value shown in a JSP goes through `<c:out>`, which escapes HTML.
-- **Sessions:** the login stores the `User` in the `HttpSession`, and the session id is changed after login.
-- **CSRF:** every POST form carries a hidden token checked by `CsrfFilter`.
-- **Role-based access:** `/seeker/*` pages are for seekers and `/recruiter/*` pages for recruiters. A recruiter can only see applicants of their own jobs, and the DAO also checks ownership in the SQL.
-- **Database design:** foreign keys with `ON DELETE CASCADE`, and a unique key on (job, seeker) so nobody can apply twice.
-- **Post/Redirect/Get:** after a successful POST the servlet redirects, so refreshing the page does not resubmit the form.
-
-## 7. Ideas to extend it later
+## 6. Ideas to extend it later
 
 - Connection pooling (HikariCP or a Tomcat JNDI DataSource) instead of one connection per query
 - Resume upload for applicants
